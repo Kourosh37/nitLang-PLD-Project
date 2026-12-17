@@ -15,7 +15,7 @@ print(x)</code></pre>
 <pre dir="ltr" align="left"><code>SourceFile
     │ lex
     ▼
-  Token[]
+  Token[] ────────────────────────────── tokens
     │ parse
     ▼
  Surface AST ─────────────────────────── ast

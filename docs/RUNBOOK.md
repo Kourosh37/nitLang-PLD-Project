@@ -21,6 +21,7 @@ the complete test suite. No build or generated source step is required.
 ```sh
 bun run nitlang run <file.nit>       # check and interpret
 bun run nitlang check <file.nit>     # static checks only
+bun run nitlang tokens <file.nit>    # list token kinds, lexemes and positions
 bun run nitlang ast <file.nit>       # print the Surface AST as JSON
 bun run nitlang core-ast <file.nit>  # print the lowered Core AST as JSON
 bun run nitlang bytecode <file.nit>  # disassemble the VM subset

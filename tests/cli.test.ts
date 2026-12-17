@@ -86,3 +86,29 @@ describe("CLI interface", () => {
     }
   });
 });
+
+test("tokens shows lexemes and positions without parsing", () => {
+  const result = invoke(["tokens", "sample.nit"], "let x = 10\n // skip\n ==");
+  expect(result.status).toBe(0);
+  expect(
+    result.stdout
+      .join("\n")
+      .split("\n")
+      .map((row) => row.trim().split(/\s+/)),
+  ).toEqual([
+    ["TYPE", "LEXEME", "LINE", "COLUMN"],
+    ["let", "let", "1", "1"],
+    ["identifier", "x", "1", "5"],
+    ["=", "=", "1", "7"],
+    ["integer", "10", "1", "9"],
+    ["==", "==", "3", "2"],
+    ["eof", "3", "4"],
+  ]);
+});
+
+test("tokens reports lexical errors without partial output", () => {
+  const result = invoke(["tokens", "bad.nit"], "let @");
+  expect(result.status).toBe(1);
+  expect(result.stdout).toEqual([]);
+  expect(result.stderr.join("\n")).toContain("bad.nit:1:5: Syntax Error");
+});
