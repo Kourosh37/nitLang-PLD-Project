@@ -41,6 +41,16 @@ bun run nitlang run program.nit  # development
 nitlang run program.nit          # installed or available on PATH
 ```
 
+### Add the local build to PATH
+
+Run the build command for your OS and CPU below, then run
+`bun run add-to-path` from the project root. Restart your terminal and try
+`nitlang --help` from any directory. The command configures the current user's
+PATH on Windows or updates Bash, Zsh, Fish, or login sh settings on Unix.
+It points directly to the matching directory under `dist/`, so rebuilding
+updates the command automatically. Run `bun run remove-from-path` before moving the project to remove the
+PATH entry, then restart your terminal. This leaves the build intact.
+
 ### Windows x64
 
 Build a Windows executable compatible with modern and older x64 processors:

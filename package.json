@@ -8,6 +8,8 @@
   },
   "scripts": {
     "nitlang": "bun src/cli/main.ts",
+    "add-to-path": "bun scripts/path.ts add",
+    "remove-from-path": "bun scripts/path.ts remove",
     "build:windows": "bun build --compile --target=bun-windows-x64-baseline --outfile dist/windows-x64/nitlang.exe src/cli/main.ts",
     "build:linux": "bun build --compile --target=bun-linux-x64-baseline --outfile dist/linux-x64/nitlang src/cli/main.ts",
     "build:linux:arm64": "bun build --compile --target=bun-linux-arm64 --outfile dist/linux-arm64/nitlang src/cli/main.ts",
